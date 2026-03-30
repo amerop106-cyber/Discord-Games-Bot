@@ -1,0 +1,20 @@
+name: Daily Free Games Post
+on:
+  schedule:
+    - cron: '0 15 * * *' # سيرسل تلقائياً كل يوم الساعة 3 عصراً بتوقيتك تقريباً
+  workflow_dispatch: # هذا الزر يسمح لك بتشغيله يدوياً الآن للتجربة
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v2
+      - name: Setup Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.9'
+      - name: Install Requests
+        run: pip install requests
+      - name: Run Script
+        run: python main.py
